@@ -285,6 +285,26 @@ footer {
 }
 
 /* Responsive */
+/* The side-by-side carousel is 900px plus buttons, gaps, and padding (1190px).
+   Below that it stays 900px and the page scrolls sideways. Let it shrink,
+   keeping the same 900×500 proportion. The cutoff sits a little above 1190px
+   so a vertical scrollbar cannot bring the sideways scroll back. */
+@media (max-width: 1220px) {
+    .carousel-container {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .carousel {
+        width: auto;
+        max-width: 900px;
+        flex: 1 1 0;
+        min-width: 0;
+        height: auto;
+        aspect-ratio: 900 / 500;
+    }
+}
+
 @media (max-width: 768px) {
     #hero h1 {
         font-size: 2rem;
@@ -299,19 +319,44 @@ footer {
     }
 
     .carousel-container {
+        /* A definite width so the carousel's percentage can resolve.
+           width:100% on a shrink-to-fit flex item collapsed to ~122px. */
+        position: relative;
+        width: 100%;
+        justify-content: center;
         gap: 1rem;
-        padding: 1rem;
+        padding: 1rem 0.75rem;
     }
 
     .carousel {
+        flex: 0 1 auto;
         width: 100%;
-        max-width: 350px;
-        height: 250px;
+        max-width: 480px;
+        height: auto;
+        aspect-ratio: 4 / 3; /* taller than desktop so the caption fits inside */
     }
 
+    /* Arrows sit on the image so the carousel can use the full width */
     .carousel-btn {
-        padding: 0.7rem 0.9rem;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 5;
+        padding: 0.6rem 0.8rem;
         font-size: 1.2rem;
+        background: rgba(0,0,0,0.35);
+    }
+
+    .carousel-btn:hover {
+        transform: translateY(-50%);
+    }
+
+    .carousel-btn.prev {
+        left: 1.25rem;
+    }
+
+    .carousel-btn.next {
+        right: 1.25rem;
     }
 
     .carousel:hover {
@@ -319,10 +364,55 @@ footer {
     }
 
     .slide-content {
-        padding: 1rem;
+        padding: 0.75rem 1rem 2.25rem; /* leave room for the dots */
+    }
+
+    .slide-content p {
+        font-size: 0.9rem;
+    }
+
+    .carousel-dots {
+        bottom: 10px;
     }
 
     .slide-content h2 {
         font-size: 1.3rem;
+    }
+}
+
+/* Below ~420px the centered arrows sit on top of the longer captions.
+   Drop the arrows onto the image and give the frame enough height to clear them. */
+@media (max-width: 420px) {
+    .carousel {
+        aspect-ratio: 1 / 1;
+    }
+
+    .carousel-btn,
+    .carousel-btn:hover {
+        top: 1.5rem;
+        transform: none;
+    }
+}
+
+/* Name and links no longer fit on one row; stack them so Contact isn't clipped. */
+@media (max-width: 360px) {
+    nav {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        row-gap: 0.35rem;
+    }
+
+    .logo,
+    .nav-links {
+        width: 100%;
+    }
+}
+
+/* Keep section headings from landing under the fixed nav when jumping to
+   #about / #portfolio / #contact. On phones the nav is taller because the
+   name and title wrap. */
+@media (max-width: 768px) {
+    section[id] {
+        scroll-margin-top: 9.5rem;
     }
 }
